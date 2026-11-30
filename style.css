@@ -1,0 +1,598 @@
+/* ---------- Palette ----------
+   Change colors here to re-theme the game.
+   Dark values appear twice on purpose: once for "follow the system"
+   and once for the manual toggle (data-theme="dark"). Keep them in sync. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;     /* tiles, tooltip */
+  --ink: #121213;
+  --muted: #787c7e;
+  --line: #d3d6da;
+
+  --blue: #0b3a9e;        /* primary action, selected operator (same blue as the plate) */
+  --blue-text: #0b3a9e;   /* blue used as text, e.g. the win message */
+  --yellow: #c9b458;      /* selected number */
+  --on-yellow: #121213;
+  --grey: #787c7e;        /* secondary action */
+  --key: #d3d6da;         /* neutral keys */
+  --on-key: #121213;
+  --dark: #3a3a3c;        /* "Impossible!" */
+  --on-dark: #ffffff;
+  --error: #b42318;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121213;
+    --surface: #1b1b1c;
+    --ink: #ffffff;
+    --muted: #a0a3a5;
+    --line: #565758;
+
+    --blue: #2f5fd0;
+    --blue-text: #8aacff;
+    --yellow: #b59f3b;
+    --on-yellow: #ffffff;
+    --grey: #565758;
+    --key: #747677;
+    --on-key: #ffffff;
+    --dark: #d7dadc;
+    --on-dark: #121213;
+    --error: #ff7b6e;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121213;
+  --surface: #1b1b1c;
+  --ink: #ffffff;
+  --muted: #a0a3a5;
+  --line: #565758;
+
+  --blue: #2f5fd0;
+  --blue-text: #8aacff;
+  --yellow: #b59f3b;
+  --on-yellow: #ffffff;
+  --grey: #565758;
+  --key: #747677;
+  --on-key: #ffffff;
+  --dark: #d7dadc;
+  --on-dark: #121213;
+  --error: #ff7b6e;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Shown only when JavaScript is turned off */
+.noscript-msg {
+  max-width: 520px;
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  border: 2px solid var(--error);
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.game {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px 16px 32px;
+  text-align: center;
+}
+
+.title {
+  margin: 0 -16px 8px;
+  padding: 8px 16px 12px;
+  border-bottom: 1px solid var(--line);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+.subtitle { margin: 0 0 12px; color: var(--muted); }
+
+/* "Use letters" checkbox */
+.options { margin: 0 0 20px; }
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.option input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.option-hint { font-weight: normal; font-size: 14px; color: var(--muted); }
+
+/* Top bar: language switch + theme toggle, side by side on the right */
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.theme-toggle {
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 8px;
+  font-size: 18px;
+  line-height: 1;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Language switch: "EN | ES" with the current language highlighted */
+.lang-toggle {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 2px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lang-opt {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.lang-opt.active {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* Plate (keeps its real-plate look in both themes) */
+.plate {
+  display: flex;
+  align-items: stretch;
+  height: clamp(80px, 24vw, 110px);
+  background: #fff;
+  color: #121213;
+  border: 4px solid #bbb;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.plate-eu {
+  width: 56px;
+  background: #0b3a9e;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  box-sizing: border-box;
+}
+
+.plate-stars {
+  width: 30px;
+  height: 30px;
+  border: 3px dotted #ffd400;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.plate-country { font-weight: bold; font-size: 20px; }
+
+.plate-text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 24px);
+  font-family: "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+  font-weight: 900;
+  font-size: clamp(36px, 12.5vw, 64px); /* scales down on phones so the plate never overflows */
+  letter-spacing: 2px;
+}
+
+/* Plate letters: the value sits under each letter in "Use letters" mode */
+.plate-letters {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.plate-letter {
+  position: relative;   /* the value hangs below without moving the letter off the digits' baseline */
+  display: inline-block;
+  line-height: 0.95;
+}
+
+.plate-letter-value {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 2px;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  font-size: 0.28em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #0b3a9e;
+}
+
+.letters-on .plate-letter-value { display: block; }
+
+/* Shared look for every clickable control */
+.tile,
+.op,
+.btn {
+  font-family: inherit;
+  font-weight: bold;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: filter 0.1s, transform 0.1s;
+}
+
+.tile:hover:not(:disabled),
+.op:hover:not(:disabled),
+.btn:hover:not(:disabled) {
+  filter: brightness(0.93);
+}
+
+.tile:active:not(:disabled),
+.op:active:not(:disabled),
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.tile:focus-visible,
+.op:focus-visible,
+.btn:focus-visible,
+.theme-toggle:focus-visible,
+.lang-toggle:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Number tiles */
+.board {
+  display: flex;
+  flex-wrap: wrap;               /* fallback if 7 tiles ever don't fit in one row */
+  justify-content: center;
+  gap: clamp(5px, 1.8vw, 12px);
+  min-height: 64px;
+  margin-bottom: 16px;
+}
+
+/* Sizes scale down on phones so all 7 tiles (letters mode) fit in one row */
+.tile {
+  position: relative;
+  min-width: clamp(30px, 10.5vw, 64px);
+  height: clamp(48px, 15vw, 64px);
+  padding: 0 clamp(2px, 1.5vw, 12px);
+  font-size: clamp(18px, 6vw, 30px);
+  border-color: var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.tile.selected {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--on-yellow);
+}
+
+/* Tiles that come from a plate letter carry the letter as a small badge */
+.tile-letter { border-color: var(--blue-text); }
+
+.tile-badge {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--blue-text);
+}
+
+.tile.selected .tile-badge { color: var(--on-yellow); }
+
+/* The tile created by a combine pops in with a blue flash that fades to normal */
+.tile-new { animation: tile-appear 0.9s ease-out; }
+
+@keyframes tile-appear {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  35% {
+    transform: scale(1.18);
+    opacity: 1;
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  100% { transform: scale(1); }  /* background/border/color ease back to the normal tile look */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-new { animation: none; }
+}
+
+/* Operations */
+.ops {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.op {
+  width: 56px;
+  height: 56px;
+  font-size: 26px;
+  border-radius: 6px;
+  background: var(--key);
+  color: var(--on-key);
+}
+
+.op.selected {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* Feedback */
+.message {
+  min-height: 24px;
+  font-weight: bold;
+}
+.message.win { color: var(--blue-text); }
+.message.error { color: var(--error); }
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.btn {
+  padding: 12px 18px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  background: var(--key);
+  color: var(--on-key);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary { background: var(--blue); color: #fff; }  /* New plate */
+.btn-secondary { background: var(--grey); color: #fff; } /* Give up */
+.btn-impossible { background: var(--dark); color: var(--on-dark); }
+.btn-help {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* Instructions tooltip (shows on hover / keyboard focus) */
+.help {
+  position: relative;
+}
+
+.help-tip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  max-width: 90vw;
+  padding: 12px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  text-align: left;
+  font-size: 14px;
+  z-index: 10;
+}
+
+.help.open .help-tip {   /* .open is toggled by click/tap/Enter (see game.js) */
+  display: block;
+}
+
+@media (hover: hover) {  /* real mouse only; touch screens have "sticky" hover */
+  .help:hover .help-tip {
+    display: block;
+  }
+}
+
+/* Phones: show the instructions as a centered panel instead of a tooltip
+   anchored to the button (which would run off the screen edge). */
+@media (max-width: 600px) {
+  .help-tip {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    max-width: none;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+}
+
+.help-title { margin: 0 0 8px; font-size: 16px; }
+.help-list { margin: 0; padding-left: 18px; }
+.help-list li { margin-bottom: 6px; }
+.help-example { margin: 8px 0 0; color: var(--muted); font-style: italic; }
+.help-subtitle { margin: 12px 0 6px; font-size: 14px; }
+.help-note { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+
+.letter-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 4px;
+}
+
+.letter-chip {
+  padding: 2px 2px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-align: center;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.letter-chip b { color: var(--blue-text); }
+
+/* Win result: the time taken + the Share button */
+.result { margin: 4px 0 16px; }
+
+.solve-time {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Steps (yours and the revealed solution) as rows of chips:  1.  [4] × [2] = [8] */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1.5vw, 8px);
+}
+
+.step-index {
+  width: 18px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--muted);
+}
+
+.step-op {
+  min-width: 14px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.chip {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.chip-letter { border-color: var(--blue-text); }
+
+.chip-badge {
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--blue-text);
+}
+
+.chip-result {            /* the number a step produces */
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.chip-shown {             /* solution shown by the game, not the player's own */
+  background: var(--grey);
+  border-color: var(--grey);
+}
+
+.chip-win { box-shadow: 0 0 0 3px var(--yellow); }
+
+/* Text about the game, below the game */
+.about {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.about-title {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.about p { margin: 0 0 10px; }
+
+.solution-box {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.steps-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}

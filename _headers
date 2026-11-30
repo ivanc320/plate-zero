@@ -1,0 +1,13 @@
+# Security and caching headers. Netlify and Cloudflare Pages both read this file (it is not served to visitors).
+# The Content-Security-Policy below was tested against the game with zero violations. It allows only files
+# from this same site. If a third-party script is ever added (analytics, ads, fonts), it must be added here too.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+  Cache-Control: no-cache

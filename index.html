@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Matricula Cero</title>
+
+  <meta name="description"
+        content="Matrícula Cero: juego de números y cálculo mental con matrículas españolas. Combina los dígitos con + − × ÷ para llegar exactamente a 0.">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph (link previews). Search engines and social sites read these from the HTML as written;
+       they do not run the language switch, so these stay in Spanish. -->
+  <meta property="og:title" content="Matricula Cero">
+  <meta property="og:description" content="Matrícula Cero: juego de números y cálculo mental con matrículas españolas. Combina los dígitos con + − × ÷ para llegar exactamente a 0.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Una matrícula española con el nombre del juego, Matrícula Cero">
+  <meta property="og:image" content="https://www.matricula-cero.es/og-image.png">
+  <meta property="og:url" content="https://www.matricula-cero.es/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://www.matricula-cero.es/">
+  <meta name="theme-color" content="#0b3a9e">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Spanish is the default language. Texts carry data-i18n* attributes and are filled from i18n.js;
+       the Spanish written here is what search engines and no-JavaScript visitors see.
+       Keep it identical to STRINGS.es in i18n.js. -->
+  <noscript>
+    <p class="noscript-msg">Matrícula Cero necesita JavaScript para funcionar. Actívalo en tu navegador para jugar.</p>
+  </noscript>
+
+  <main class="game">
+    <div class="toolbar">
+      <button class="lang-toggle" id="lang-toggle" data-i18n-aria="langAria" aria-label="Cambiar idioma">
+        <span class="lang-opt" data-lang="es">ES</span><span class="lang-opt" data-lang="en">EN</span>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" data-i18n-aria="themeAria" aria-label="Cambiar entre modo claro y oscuro"></button>
+    </div>
+
+    <h1 class="title" data-i18n="title">Matrícula Cero</h1>
+    <p class="subtitle" data-i18n="subtitle">Combina los números con + − × ÷ para llegar exactamente a 0.</p>
+
+    <div class="options">
+      <label class="option">
+        <input type="checkbox" id="use-letters">
+        <span data-i18n="useLetters">Usar letras</span>
+        <span class="option-hint" data-i18n="useLettersHint">(más difícil: +3 números)</span>
+      </label>
+    </div>
+
+    <div class="plate">
+      <div class="plate-eu">
+        <div class="plate-stars"></div>
+        <div class="plate-country">E</div>
+      </div>
+      <div class="plate-text">
+        <span class="plate-digits" id="plate-digits"></span>
+        <span class="plate-letters" id="plate-letters"></span>
+      </div>
+    </div>
+
+    <section class="board" id="board" data-i18n-aria="numbers" aria-label="Números"></section>
+
+    <section class="ops" id="ops" data-i18n-aria="operations" aria-label="Operaciones">
+      <button class="op" data-op="+">+</button>
+      <button class="op" data-op="-">−</button>
+      <button class="op" data-op="*">×</button>
+      <button class="op" data-op="/">÷</button>
+    </section>
+
+    <p class="message" id="message"></p>
+
+    <section class="result" id="result" hidden>
+      <p class="solve-time" id="solve-time"></p>
+      <button class="btn btn-primary" id="share" data-i18n="share">Compartir</button>
+    </section>
+
+    <section class="controls">
+      <button class="btn" id="undo" data-i18n="undo">Deshacer</button>
+      <button class="btn" id="reset" data-i18n="reset">Reiniciar</button>
+      <button class="btn btn-primary" id="new" data-i18n="newPlate">Nueva matrícula</button>
+    </section>
+
+    <section class="controls">
+      <button class="btn btn-impossible" id="impossible" data-i18n="impossible">¡Imposible!</button>
+      <button class="btn btn-secondary" id="giveup" data-i18n="giveUp">Rendirse</button>
+      <div class="help">
+        <button class="btn btn-help" id="help" aria-describedby="help-tip" data-i18n="instructions">Instrucciones</button>
+        <div class="help-tip" id="help-tip" role="tooltip">
+          <h2 class="help-title" data-i18n="helpTitle">Cómo se juega</h2>
+          <ul class="help-list">
+            <li data-i18n-html="help1"><strong>Objetivo:</strong> terminar exactamente en <strong>0</strong>.</li>
+            <li data-i18n-html="help2">Debes usar <strong>todos los números</strong> (los 4 dígitos), y cada uno <strong>una sola vez</strong>.</li>
+            <li data-i18n-html="help3">Puedes combinar los números en <strong>cualquier orden</strong>, no solo los vecinos.</li>
+            <li data-i18n-html="help4">Pulsa un número, luego un operador (+ − × ÷) y después otro número. Ambos se sustituyen por el resultado, que puedes seguir combinando.</li>
+            <li data-i18n-html="help5"><strong>La división debe ser exacta</strong> (un número entero). 7 ÷ 2 no está permitido, y no se puede dividir entre 0.</li>
+            <li data-i18n-html="help6">Los resultados pueden ser negativos por el camino, pero <strong>el 0 solo se permite como resultado final</strong>. No puedes hacer un 0 antes (como 1 − 1), así que el último paso siempre es restar dos números iguales.</li>
+            <li data-i18n-html="help7"><strong>Usar letras</strong> añade las 3 letras de la matrícula como números: cada una vale su posición en el alfabeto (A = 1, B = 2, C = 3…), sin contar Ñ, CH ni LL. Entonces usas <strong>7 números</strong> en total, y siempre hay solución.</li>
+            <li data-i18n-html="help8">Algunas matrículas <strong>no tienen solución</strong>. Si crees que es así, pulsa <strong>¡Imposible!</strong>. Si aciertas, ganas; si te equivocas, se muestra la solución.</li>
+            <li data-i18n-html="help9"><strong>Rendirse</strong> muestra una solución (o confirma que no hay ninguna).</li>
+            <li data-i18n-html="help10"><strong>Deshacer</strong> vuelve un paso atrás, <strong>Reiniciar</strong> empieza de nuevo la matrícula.</li>
+          </ul>
+          <p class="help-example" data-i18n="helpExample">Ejemplo: 4 8 2 1 → 4 × 2 = 8, 8 ÷ 8 = 1, 1 − 1 = 0</p>
+          <h3 class="help-subtitle" data-i18n="letterValues">Valor de las letras</h3>
+          <div class="letter-table" id="letter-table"></div>
+          <p class="help-note" data-i18n="alphabetNote">Posición en el alfabeto: A = 1 … Z = 26, sin contar Ñ, CH ni LL. Las matrículas solo usan 20 consonantes (sin vocales, Ñ ni Q), así que la A no aparece: la B vale 2 y la Z vale 26.</p>
+        </div>
+      </div>
+    </section>
+
+    <ol class="steps history" id="history" data-i18n-aria="yourSteps" aria-label="Tus pasos"></ol>
+
+    <section class="solution-box" id="solution-box" hidden>
+      <h2 class="steps-title" data-i18n="solution">Solución</h2>
+      <ol class="steps solution" id="solution" data-i18n-aria="solution" aria-label="Solución"></ol>
+    </section>
+
+    <!-- Visible text about the game, for visitors and for search engines -->
+    <section class="about">
+      <h2 class="about-title" data-i18n="aboutTitle">Matrícula Cero, el juego de números con matrículas españolas</h2>
+      <p data-i18n="aboutP1">Matrícula Cero es un juego de cálculo mental con matrículas españolas. Cada partida te da una matrícula, por ejemplo 4821 BCD, y tu objetivo es combinar sus cuatro números con sumas, restas, multiplicaciones y divisiones hasta llegar exactamente a 0.</p>
+      <p data-i18n="aboutP2">Debes usar todos los números una sola vez, las divisiones tienen que ser exactas y el 0 solo puede aparecer en el último paso. Algunas matrículas no tienen solución: si lo sospechas, pulsa «¡Imposible!».</p>
+      <p data-i18n="aboutP3">¿Quieres más reto? Activa «Usar letras» y las tres letras de la matrícula también cuentan como números (A = 1, B = 2…). Cuando lo consigas, comparte tu tiempo con tus amigos.</p>
+    </section>
+  </main>
+
+  <script src="i18n.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
