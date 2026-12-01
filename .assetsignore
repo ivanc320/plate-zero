@@ -1,0 +1,9 @@
+README.md
+design/
+wrangler.jsonc
+.gitignore
+.assetsignore
+node_modules/
+.wrangler/
+package.json
+package-lock.json
