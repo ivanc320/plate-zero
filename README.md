@@ -3,7 +3,7 @@
 A number puzzle built around Spanish licence plates. You get a plate such as **4821 BCD** and have to combine
 its numbers with **+ − × ÷** until you end on exactly **0**.
 
-Play it at <https://www.matricula-cero.es> (Spanish by default, English available).
+Play it at <https://matriculacero.es> (Spanish by default, English available).
 
 ## How the game works
 
