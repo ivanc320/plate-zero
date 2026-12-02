@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Matricula Cero</title>
+  <title>Matrícula Cero: juego de números con matrículas españolas</title>
 
   <meta name="description"
         content="Matrícula Cero: juego de números y cálculo mental con matrículas españolas. Combina los dígitos con + − × ÷ para llegar exactamente a 0.">
@@ -14,7 +14,7 @@
 
   <!-- Open Graph (link previews). Search engines and social sites read these from the HTML as written;
        they do not run the language switch, so these stay in Spanish. -->
-  <meta property="og:title" content="Matricula Cero">
+  <meta property="og:title" content="Matrícula Cero: juego de números con matrículas españolas">
   <meta property="og:description" content="Matrícula Cero: juego de números y cálculo mental con matrículas españolas. Combina los dígitos con + − × ÷ para llegar exactamente a 0.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
@@ -28,9 +28,24 @@
   <link rel="canonical" href="https://matriculacero.es/">
   <meta name="theme-color" content="#0b3a9e">
 
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Google shows the favicon in search results; it needs a square icon whose size is a multiple of 48 px. -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <!-- Tells search engines the site name, so "Matrícula Cero" is shown as the name of the site.
+       This is data, not a script, so the strict Content-Security-Policy does not block it. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Matrícula Cero",
+    "alternateName": ["Matricula Cero", "Matrícula Cero juego", "Plate Zero"],
+    "url": "https://matriculacero.es/",
+    "inLanguage": "es"
+  }
+  </script>
 
   <link rel="stylesheet" href="style.css">
 </head>

@@ -6,6 +6,7 @@
 const STRINGS = {
   en: {
     title: "Plate Zero",
+    pageTitle: "Plate Zero: number game with Spanish licence plates",
     subtitle: "Combine the numbers with + − × ÷ to reach exactly 0.",
     useLetters: "Use letters",
     useLettersHint: "(harder: +3 numbers)",
@@ -65,6 +66,7 @@ const STRINGS = {
 
   es: {
     title: "Matrícula Cero",
+    pageTitle: "Matrícula Cero: juego de números con matrículas españolas",
     subtitle: "Combina los números con + − × ÷ para llegar exactamente a 0.",
     useLetters: "Usar letras",
     useLettersHint: "(más difícil: +3 números)",
@@ -147,7 +149,7 @@ function t(key, vars = {}) {
 // Translates everything marked with data attributes, plus the page title and language switch.
 function applyLanguage() {
   document.documentElement.lang = lang;
-  document.title = t("title");
+  document.title = t("pageTitle"); // the browser tab and search results show the longer title
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
